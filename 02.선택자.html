@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jq_folder/jquery-3.7.1.min.js"></script>
+    <script>
+        $(function() {
+            // 기본 JavaScript 방식: h2 태그 선택해서 스타일 변경
+            // let h2 = document.querySelector('h2');
+            // h2.style.color = 'yellow';
+
+            // jQuery 사용 예시들
+
+            // 1. 태그 선택자: h2 태그의 글자색을 파란색으로 설정
+            $('h2').css('color', 'blue');
+            
+            // 2. 아이디 선택자: id="text1" 요소의 글자색을 빨간색으로 설정
+            $('#text1').css('color','red');
+           
+            // 3. 클래스 선택자: class="text2" 요소들의 글자색을 회색으로 설정
+            $('.text2').css('color','gray');
+            $('.text2').css('color','gray');
+            // 4. 메서드 체이닝 방식: class="text2"인 <p> 태그에 배경색과 테두리 스타일 동시에 적용
+            $('p.text2').css('background-color', 'black')   // 배경색을 검정으로
+                        .css('border', '10px solid green'); // 테두리를 초록 실선으로
+
+            // 5. 필터 선택자: 첫 번째 <p> 태그의 글자색을 초록으로 설정
+            $('p:first').css('color', 'green');
+            
+            $('input[type="text"]').css('background-color', 'pink');
+            $('#select1').css('background-color', 'rgb(5, 99, 124)');
+            $('#select1 option').css('background-color', 'beige');
+            
+            // 예제 내가 푼거
+            // $('th').css('background-color','aqua');
+            // $('tr:nth-child(even)').css('background-color', 'yellow');
+            // $('table, th, td').css('border-style', 'dotted')
+
+            // 예제 쌤이 풀어주신 거
+            // 스타일 일괄 적용
+            $('table, th, td').css('border', '1px dotted black');
+
+            // 여러 스타일을 한 번에 적용
+            $('th').css({
+                width: '100px',
+                height: '30px',
+                backgroundColor: 'cadetblue'
+            });
+
+            // odd 홀수, even 짝수
+            $('tr:odd').css('background-color', 'yellow');
+
+        });
+    </script>
+</head>
+<body>
+    <h2>[ JQuery 선택자 ]</h2>
+    <p>p태그</p>
+    <p id="text1">id있는 태그</p>
+    <p class="text2">class 있는 p태그</p>
+    <p>p태그</p>
+
+                <input type="text"><br>
+            <input type="checkbox"><br>
+            <select id="select1"> 
+                <option value="">aaa</option>
+                <option value="" selected>bbb</option>
+                <option value="">ccc</option>
+            </select>
+
+     <!-- 예제 -->
+            <table>
+                <tr>
+                    <th>이름</th>
+                    <th>나이</th>
+                    <th>주소</th>
+                </tr>
+                <tr>
+                    <td>홍길동</td>
+                    <td>20</td>
+                    <td>부산</td>
+                </tr>
+                <tr>
+                    <td>이순신</td>
+                    <td>30</td>
+                    <td>서울</td>
+                </tr>
+                <tr>
+                    <td>강감찬</td>
+                    <td>40</td>
+                    <td>광주</td>
+                </tr>
+                <tr>
+                    <td>곽재우</td>
+                    <td>50</td>
+                    <td>대구</td>
+                </tr>
+                <tr>
+                    <td>홍경래</td>
+                    <td>60 </td>
+                    <td>수원</td>
+                </tr>
+            </table>
+</body>
+</html>

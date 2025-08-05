@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jq_folder/jquery-3.7.1.min.js"></script>
+    <script>
+        function testArray(){
+            let ar = [10, 20];
+
+            // push() : 맨 뒤에 추가
+            ar.push(30);
+
+            // unshift() : 맨 앞에 추가
+            ar.unshift(5);
+
+            console.log(`배열의 첫번째 요소: ${ar[0]}
+                \n배열 크기: ${ar.length}
+                \n배열 전체: ${ar}`);
+
+            // pop() : 맨 뒤에서 제거
+            let ele = ar.pop();
+
+            // shift() : 맨 앞에서 제거
+            ar.shift();
+
+            console.log(`배열의 첫번째 요소: ${ar[0]}
+            \n배열 크기: ${ar.length}
+            \n배열 전체: ${ar}`);
+        }
+            function testArray2(){
+                let ar = [10, 20, 30];
+
+                for (let i = 0; i < ar.length ; i++){
+                    console.log(`${i}번째: ${ar[i]}`);
+                }
+
+
+                // $.each(collection, function(index, value) {  });
+                $.each(ar, function(i, num){
+                    console.log(`${i}번째: ${num}`);
+                });
+
+            $(ar).each(function(i, n){
+                console.log(`${i}번째: ${n}`);
+            });
+            }
+
+        function testEach() {
+            let score = [20, 50, 20, 90];
+
+            let sum = 0;
+            $(score).each(function(i, s) {
+                sum += s;
+            });
+            console.log(`합계: ${sum}`);
+        }
+
+        function testEach2() {
+            let arObject = [
+                {num: 10, name: 'aaa', title:'제목1'},
+                {num: 20, name: 'bbb', title:'제목2'},
+                {num: 30, name: 'ccc', title:'제목3'}
+            ];
+
+            $(arObject).each(function(index, ob) {
+                console.log(`인덱스: ${index}, 이름:${ob.name}, 제목: ${ob.title}`);
+            });
+        }
+
+        function testMap(){
+            let objList = [
+                {area: "서울", name: "무대리"},
+                {area: "부산", name: "홍과장"},
+                {area: "대전", name: "박사장"},
+                {area: "서울", name: "이사원"}
+            ];
+
+            // 단순 반복
+            let arr = $.each(objList, function(index, value){
+                if (value.area == "서울"){
+                    return value;
+                }
+            });
+            console.log(arr);
+
+            // $.map() : 배열이나 객체의 각 요소를 변형 하는데 사용
+            // $.map(collection, function(value, index) {   });
+             let arr2 = $.map(objList, function(value, index){
+                if (value.area == "서울"){
+                    return value;
+                }
+             });
+            console.log(arr2);
+
+            // id가 result인 div태그에 데이터를 출력하세요
+            // $(element).html(value);
+            // 쌤이 풀어주신 거. 문자열 이어붙이기 방식?
+            let str = "";
+            str += `<table>`;
+            str +=  `<tr>`;
+            str +=  `<th>No</th><th>이름</th><th>지역</th>`;
+            str +=  `</tr>`;
+            $.map(objList, function(value, index){
+                if(value.area == "서울"){
+                    str+=`<tr>`;
+                    str+=   `<td>${index}</td>`;
+                    str+=   `<td>${value.name}</td>`;
+                    str+=   `<td>${value.area}</td>`;
+                    str+=`</tr>`;
+                }
+            });
+            str += `</table>`;
+            $('#result').html(str);
+                    
+
+
+        }
+        
+
+
+    </script>
+</head>
+<body>
+    <h1>[ 배열과 배열관련 메서드 ]</h1>
+    <p onclick="testArray()">배열의 사용</p>
+    <p onclick="testArray2()">배열의 사용2</p>
+    <p onclick="testEach()">each() 함수 사용</p>
+    <p onclick="testEach2()">each() 함수 사용2</p>
+    <p onclick="testMap()">map() 함수 사용</p>
+    <div id="result"></div>
+</body>
+</html>

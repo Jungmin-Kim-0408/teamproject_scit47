@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실습 예제2</title>
+    <script src="jq_folder/jquery-3.7.1.min.js"></script>
+    <script>
+        let objList = [
+            {area: "서울", name: "홍길동"},
+            {area: "부산", name: "고길동"}
+        ];
+
+        function addPerson(){
+            let name = $('#inputName').val();
+            let area = $('#inputArea').val();
+
+            if (name.trim().length > 0
+                && area.trim().length > 0){
+                objList.push({area: area, name: name});
+
+                renderTable();
+
+                $('#inputName').val('');
+                $('#inputArea').val('');
+            } else {
+                alert('이름과 지역을 모두 입력하세요.');
+            }
+        }
+
+        function renderTable(){
+            let str = `
+            <table>
+                <tr>
+                    <th>No</th>
+                    <th>이름</th>
+                    <th>지역</th>
+                </tr>
+            `;
+
+            // 반복문 사용
+            $.each(objList, function(index, value){
+                str += `
+                    <tr>
+                        <td>${index}</td>
+                        <td>${value.name}</td>
+                        <td>${value.area}</td>
+                    </tr>
+                `;
+            });
+            str += `</table>`;
+            $('#result').html(str);
+        }
+
+        $(function (){
+            renderTable();
+        });
+    </script>
+</head>
+<body>
+    <h1>[ JQuery 예제2 ]</h1>
+    이름: <input type="text" id="inputName">
+    지역: <input type="text" id="inputArea">
+    <button onclick="addPerson()">추가</button>
+    <div id="result"></div>
+    
+</body>
+</html>
